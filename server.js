@@ -2,6 +2,7 @@ require('dotenv').config(); // ローカル保険。最上段に
 // server.js
 const { Client, GatewayIntentBits, Events, Partials } = require("discord.js");
 const responses = require("./responses.js");
+const sheetResponses = require("./sheetResponses.js").fromEnv(responses);
 
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY); // .envから読込む想定
@@ -42,6 +43,7 @@ client.once(Events.ClientReady, () => {
 
   // 🔔 RSS動画チェック（定期実行）
   setupRSSWatcher(client);
+  sheetResponses.start();
 });
 
 client.on('error', (e) => console.error('[CLIENT ERROR]', e));
@@ -237,7 +239,7 @@ ${relevantData.length > 0 ? `【参照データ】\n${JSON.stringify(relevantDat
   }
 
   // ② responses.js の pattern にマッチするかチェック（メンションないとき）
-  for (const { pattern, responses: res, type, id } of responses) {
+  for (const { pattern, responses: res, type, id } of sheetResponses.getRules()) {
     if (pattern.test(message.content)) {
       switch (type) {
 

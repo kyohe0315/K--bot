@@ -4,7 +4,8 @@
   "private": true,
   "main": "server.js",
   "scripts": {
-    "start": "NODE_ENV=production node server.js"
+    "start": "NODE_ENV=production node server.js",
+    "test:sheets": "node --test test/sheetResponses.test.js"
   },
   "dependencies": {
     "axios": "^1.7.9",
